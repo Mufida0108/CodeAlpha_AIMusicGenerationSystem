@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Music Generation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input, select, button {
+            margin: 10px;
+            padding: 10px;
+            width: 80%;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background: #fafafa;
+            border-radius: 5px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎵 AI Music Generation System</h2>
+
+    <label>Upload MIDI File:</label><br>
+    <input type="file" id="midiFile" accept=".mid,.midi">
+
+    <br>
+
+    <label>Select Genre:</label><br>
+    <select id="genre">
+        <option>Classical</option>
+        <option>Jazz</option>
+        <option>Pop</option>
+        <option>Rock</option>
+    </select>
+
+    <br>
+
+    <button onclick="generateMusic()">
+        Generate Music
+    </button>
+
+    <div id="output">
+        Generated music will appear here.
+    </div>
+
+    <audio id="player" controls>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <br><br>
+
+    <button onclick="downloadMusic()">
+        Download Music
+    </button>
+</div>
+
+<script>
+function generateMusic() {
+    const genre = document.getElementById("genre").value;
+
+    document.getElementById("output").innerHTML =
+        "🎼 Generating " + genre +
+        " music using AI...<br><br>" +
+        "Training and MIDI generation should be handled by a Python backend (TensorFlow + music21).";
+}
+
+function downloadMusic() {
+    alert("Download feature will work after connecting to the backend.");
+}
+</script>
+
+</body>
+</html>
